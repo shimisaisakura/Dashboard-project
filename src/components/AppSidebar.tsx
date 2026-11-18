@@ -13,7 +13,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "./ui/sidebar";
-import { Home, LayoutDashboardIcon, Plus } from "lucide-react";
+import { LayoutDashboardIcon, Plus } from "lucide-react";
 
 import Link from "next/link";
 
@@ -28,15 +28,12 @@ const items = [
 export default function AppSidebar() {
   return (
     <>
-      <Sidebar>
+      <Sidebar collapsible="icon" side="left">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton asChild>
-                <Link href="#">
-                  <Home />
-                  <span>Home</span>
-                </Link>
+                <Link href="/">Dashboard App</Link>
               </SidebarMenuButton>
               <SidebarMenuAction>
                 <Plus /> <span className="sr-only">Add Project</span>

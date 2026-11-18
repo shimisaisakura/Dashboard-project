@@ -27,10 +27,10 @@ const chartConfig = {
     color: "#60a5fa",
   },
 } satisfies ChartConfig;
-export default function AppLineChart() {
+export default function AppAreaChart2() {
   return (
     <div>
-      <h2>Sales Details</h2>
+      <h2 className="text-2xl mb-4 px-2">Revenue</h2>
       <ChartContainer
         config={chartConfig}
         className="min-h-[200px] max-h-[400px] w-full"
@@ -60,7 +60,7 @@ export default function AppLineChart() {
             type="linear"
             stroke="var(--color-desktop)"
             strokeWidth={2}
-            dot={false}
+            dot={true}
           />
         </LineChart>
       </ChartContainer>
