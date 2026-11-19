@@ -1,4 +1,4 @@
-import { TotalCards } from "@/app/dashboard/_data/dashboardData";
+import { TotalCards } from "@/app/(dashboard)/dashboard/_data/dashboardData";
 import { cn } from "cn";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import React from "react";

@@ -3,7 +3,6 @@ import Navbar from "@/components/Navbar";
 
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { cookies } from "next/headers";
-import { NextRequest } from "next/server";
 import React from "react";
 
 export default async function layout({
