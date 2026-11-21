@@ -1,0 +1,101 @@
+interface RevenueChartItem {
+  volume: string;
+  sales: number;
+  profit: number;
+}
+
+export const monthlySalesData: Record<
+  string,
+  { volume: string; sales: number }[]
+> = {
+  october: [
+    { volume: "5k", sales: 150000 },
+    { volume: "10k", sales: 360000 },
+    { volume: "15k", sales: 230000 },
+    { volume: "20k", sales: 643664 },
+    { volume: "25k", sales: 390000 },
+    { volume: "30k", sales: 320000 },
+    { volume: "35k", sales: 180000 },
+    { volume: "40k", sales: 350000 },
+    { volume: "45k", sales: 540000 },
+    { volume: "50k", sales: 400000 },
+    { volume: "55k", sales: 315000 },
+    { volume: "60k", sales: 425000 },
+  ],
+  november: [
+    { volume: "5k", sales: 210000 },
+    { volume: "10k", sales: 420000 },
+    { volume: "15k", sales: 380000 },
+    { volume: "20k", sales: 510200 },
+    { volume: "25k", sales: 610000 },
+    { volume: "30k", sales: 490000 },
+    { volume: "35k", sales: 330000 },
+    { volume: "40k", sales: 480000 },
+    { volume: "45k", sales: 690000 },
+    { volume: "50k", sales: 530000 },
+    { volume: "55k", sales: 460000 },
+    { volume: "60k", sales: 590000 },
+  ],
+  december: [
+    { volume: "5k", sales: 300000 },
+    { volume: "10k", sales: 450000 },
+    { volume: "15k", sales: 520000 },
+    { volume: "20k", sales: 710450 },
+    { volume: "25k", sales: 580000 },
+    { volume: "30k", sales: 620000 },
+    { volume: "35k", sales: 490000 },
+    { volume: "40k", sales: 550000 },
+    { volume: "45k", sales: 670000 },
+    { volume: "50k", sales: 610000 },
+    { volume: "55k", sales: 640000 },
+    { volume: "60k", sales: 720000 },
+  ],
+};
+
+export const revenueChartData: Record<string, RevenueChartItem[]> = {
+  october: [
+    { volume: "5k", sales: 20, profit: 20 },
+    { volume: "10k", sales: 33, profit: 70 },
+    { volume: "15k", sales: 29, profit: 42 },
+    { volume: "20k", sales: 28, profit: 34 },
+    { volume: "25k", sales: 54, profit: 48 },
+    { volume: "30k", sales: 35, profit: 49 },
+    { volume: "35k", sales: 90, profit: 28 },
+    { volume: "40k", sales: 42, profit: 57 },
+    { volume: "45k", sales: 66, profit: 32 },
+    { volume: "50k", sales: 36, profit: 30 },
+    { volume: "55k", sales: 58, profit: 72 },
+    { volume: "60k", sales: 48, profit: 88 },
+    { volume: "62k", sales: 20, profit: 20 },
+  ],
+  november: [
+    { volume: "5k", sales: 25, profit: 30 },
+    { volume: "10k", sales: 45, profit: 60 },
+    { volume: "15k", sales: 38, profit: 52 },
+    { volume: "20k", sales: 50, profit: 40 },
+    { volume: "25k", sales: 62, profit: 55 },
+    { volume: "30k", sales: 48, profit: 65 },
+    { volume: "35k", sales: 80, profit: 42 },
+    { volume: "40k", sales: 55, profit: 68 },
+    { volume: "45k", sales: 72, profit: 48 },
+    { volume: "50k", sales: 50, profit: 45 },
+    { volume: "55k", sales: 68, profit: 82 },
+    { volume: "60k", sales: 60, profit: 78 },
+    { volume: "62k", sales: 30, profit: 25 },
+  ],
+  december: [
+    { volume: "5k", sales: 30, profit: 35 },
+    { volume: "10k", sales: 55, profit: 75 },
+    { volume: "15k", sales: 48, profit: 60 },
+    { volume: "20k", sales: 65, profit: 52 },
+    { volume: "25k", sales: 74, profit: 68 },
+    { volume: "30k", sales: 60, profit: 72 },
+    { volume: "35k", sales: 95, profit: 58 },
+    { volume: "40k", sales: 70, profit: 80 },
+    { volume: "45k", sales: 85, profit: 64 },
+    { volume: "50k", sales: 68, profit: 60 },
+    { volume: "55k", sales: 82, profit: 90 },
+    { volume: "60k", sales: 76, profit: 94 },
+    { volume: "62k", sales: 40, profit: 35 },
+  ],
+};

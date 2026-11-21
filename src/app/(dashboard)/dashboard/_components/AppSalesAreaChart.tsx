@@ -39,7 +39,7 @@ export default function AppSalesAreaChart() {
   const [selectedMonth, setSelectedMonth] = React.useState("october");
   const activeData = chartData[selectedMonth] || chartData.october;
   return (
-    <Card>
+    <Card className="border-0 shadow-xl ring-0">
       <CardHeader className="flex justify-between">
         <CardTitle className="text-2xl mb-4 px-2">Sales Details</CardTitle>
         <Select value={selectedMonth} onValueChange={setSelectedMonth}>
@@ -95,13 +95,15 @@ export default function AppSalesAreaChart() {
           />
 
           <ChartTooltip
-            content={
-              <ChartTooltipContent
-                hideLabel
-                hideIndicator
-                className="bg-blue-500 text-white border-none font-semibold px-3 py-1.5 rounded-md shadow-md"
-              />
-            }
+            content={({ active, payload }) => {
+              if (!active || !payload?.length) return null;
+
+              return (
+                <div className="bg-blue-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md shadow-md">
+                  {Number(payload[0].value).toLocaleString("en-US")}
+                </div>
+              );
+            }}
           />
 
           <Area

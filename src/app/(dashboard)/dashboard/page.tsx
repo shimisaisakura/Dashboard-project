@@ -1,6 +1,7 @@
 import Total from "@/components/dashboard/Total";
 import { dataTotalCards } from "./_data/dashboardData";
 import AppSalesAreaChart from "./_components/AppSalesAreaChart";
+import AppRevenueAreaChart from "./_components/AppRevenueAreaChart";
 
 export default function Page() {
   return (
@@ -13,10 +14,12 @@ export default function Page() {
           <Total key={index} card={card} />
         ))}
       </div>
-      <div className="bg-card rounded-lg px-3 py-2 flex-1 shadow-xl">
+      <div className="mb-7">
         <AppSalesAreaChart />
       </div>
-      <div className="bg-card rounded-lg px-3 py-2 flex-1 shadow-xl"></div>
+      <div>
+        <AppRevenueAreaChart />
+      </div>
     </div>
   );
 }
