@@ -5,11 +5,11 @@ import AppRevenueAreaChart from "./_components/AppRevenueAreaChart";
 
 export default function Page() {
   return (
-    <div className="bg-slate-100 dark:bg-(--color-dashboard) min-h-full px-6">
-      <div className="text-3xl font-bold pt-7">
+    <div className="min-h-full bg-slate-100 px-6 dark:bg-(--color-dashboard)">
+      <div className="pt-7 text-3xl font-bold">
         <h1>Dashboard</h1>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4.5 py-7 ">
+      <div className="grid grid-cols-1 gap-4.5 py-7 sm:grid-cols-2 lg:grid-cols-4">
         {dataTotalCards.map((card, index) => (
           <Total key={index} card={card} />
         ))}

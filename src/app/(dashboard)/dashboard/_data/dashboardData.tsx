@@ -7,6 +7,8 @@ export interface TotalCards {
   percentage: number;
   change: string;
   isPositive: boolean;
+  iconBg: string;
+  iconColor: string;
 }
 
 export const dataTotalCards = [
@@ -17,6 +19,8 @@ export const dataTotalCards = [
     change: "Up from yesterday",
     isPositive: true,
     icon: Users,
+    iconBg: "bg-indigo-500/20 dark:bg-indigo-400",
+    iconColor: "text-indigo-600 dark:text-white",
   },
   {
     title: "Total Order",
@@ -25,6 +29,8 @@ export const dataTotalCards = [
     change: "Up from past week",
     isPositive: true,
     icon: Package,
+    iconBg: "bg-amber-500/20 dark:bg-amber-400",
+    iconColor: "text-amber-600 dark:text-white",
   },
   {
     title: "Total Sales",
@@ -33,6 +39,8 @@ export const dataTotalCards = [
     change: "Down from yesterday",
     isPositive: false,
     icon: ChartLine,
+    iconBg: "bg-emerald-500/20 dark:bg-emerald-400",
+    iconColor: "text-emerald-600 dark:text-white",
   },
   {
     title: "Total Pending",
@@ -41,5 +49,7 @@ export const dataTotalCards = [
     change: "Up from yesterday",
     isPositive: true,
     icon: RotateCcwClock,
+    iconBg: "bg-orange-500/20 dark:bg-orange-400",
+    iconColor: "text-orange-600 dark:text-white",
   },
 ];

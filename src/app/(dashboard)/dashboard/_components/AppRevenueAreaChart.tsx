@@ -21,11 +21,11 @@ import { revenueChartData } from "../_data/chartData";
 const revenueChartConfig = {
   sales: {
     label: "Sales",
-    color: "#f98d76", // Coral / Salmon orange sesuai gambar
+    color: "#f98d76",
   },
   profit: {
     label: "Profit",
-    color: "#d89eff", // Soft Purple / Lavender sesuai gambar
+    color: "#d89eff",
   },
 } satisfies ChartConfig;
 
@@ -36,9 +36,9 @@ export default function AppRevenueAreaChart() {
   return (
     <Card className="border-0 shadow-xl ring-0">
       <CardHeader className="flex justify-between">
-        <CardTitle className="text-2xl mb-4 px-2">Revenue</CardTitle>
+        <CardTitle className="mb-4 px-2 text-2xl">Revenue</CardTitle>
         <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-          <SelectTrigger className="w-[130px] h-9 text-xs text-muted-foreground bg-background border-border">
+          <SelectTrigger className="text-muted-foreground bg-background border-border h-9 w-[130px] text-xs">
             <SelectValue placeholder="Select month" />
           </SelectTrigger>
           <SelectContent>
@@ -50,7 +50,7 @@ export default function AppRevenueAreaChart() {
       </CardHeader>
       <ChartContainer
         config={revenueChartConfig}
-        className="min-h-[200px] max-h-[400px] w-full"
+        className="max-h-[400px] min-h-[200px] w-full"
       >
         <AreaChart
           accessibilityLayer
@@ -58,6 +58,7 @@ export default function AppRevenueAreaChart() {
           margin={{
             left: 12,
             right: 12,
+            top: 12,
           }}
         >
           <CartesianGrid vertical={false} />
@@ -73,6 +74,10 @@ export default function AppRevenueAreaChart() {
             tickLine={false}
             axisLine={false}
             tickMargin={8}
+            domain={[
+              0,
+              (dataMax: number) => Math.ceil((dataMax * 1.05) / 20) * 20,
+            ]}
           />
 
           <ChartTooltip
@@ -80,19 +85,9 @@ export default function AppRevenueAreaChart() {
               <ChartTooltipContent
                 hideLabel
                 hideIndicator
-                className="bg-orange-300 [&_*]:!text-white border-none font-semibold px-3 py-1.5 rounded-md shadow-md"
+                className="rounded-md border-none bg-orange-400 px-3 py-1.5 font-semibold shadow-md [&_*]:!text-white"
               />
             }
-          />
-
-          <Area
-            dataKey="sales"
-            type="natural"
-            fill="var(--color-sales)"
-            stroke="var(--color-sales)"
-            fillOpacity={0.6}
-            strokeWidth={0}
-            dot={false}
           />
           <Area
             dataKey="profit"
@@ -102,6 +97,16 @@ export default function AppRevenueAreaChart() {
             strokeWidth={0}
             dot={false}
           />
+          <Area
+            dataKey="sales"
+            type="natural"
+            fill="var(--color-sales)"
+            stroke="var(--color-sales)"
+            fillOpacity={0.6}
+            strokeWidth={0}
+            dot={false}
+          />
+
           <ChartLegend content={<ChartLegendContent />} />
         </AreaChart>
       </ChartContainer>

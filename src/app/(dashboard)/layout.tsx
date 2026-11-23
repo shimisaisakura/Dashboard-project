@@ -1,18 +1,18 @@
-import AppSidebar from "@/components/AppSidebar";
+import AppSidebar from "@/components/layout/AppSidebar";
 import Navbar from "@/components/Navbar";
 
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { cookies } from "next/headers";
-import React from "react";
+import React, { Suspense } from "react";
 
-export default async function layout({
+async function DynamicSidebarWrapper({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const cookieStore = await cookies();
-  const defaultOpen =
-    cookieStore.get("sidebar_state")?.value === "true" ? true : false;
+  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
+
   return (
     <div>
       <SidebarProvider defaultOpen={defaultOpen}>
@@ -20,12 +20,29 @@ export default async function layout({
         <main className="w-full">
           <SidebarTrigger className="fixed top-0 z-50" />
 
-          <div className="sticky top-0 z-10 px-6 py-4 border-b bg-background">
+          <div className="bg-background sticky top-0 z-10 border-b px-6 py-4">
             <Navbar />
           </div>
           {children}
         </main>
       </SidebarProvider>
     </div>
+  );
+}
+export default function layout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <Suspense
+      fallback={
+        <div className="bg-background text-foreground flex min-h-screen items-center justify-center">
+          Memuat layout dashboard...
+        </div>
+      }
+    >
+      <DynamicSidebarWrapper>{children}</DynamicSidebarWrapper>
+    </Suspense>
   );
 }

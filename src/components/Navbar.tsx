@@ -8,7 +8,7 @@ import { DarkModeToggle } from "./DarkModeToggle";
 
 export default function Navbar() {
   return (
-    <nav className="w-full flex justify-between items-center pl-7 pr-4 bg-background">
+    <nav className="bg-background flex w-full items-center justify-between pr-4 pl-7">
       <div>
         <Field>
           <FieldLabel htmlFor="input-button-group" className="sr-only">
@@ -18,9 +18,9 @@ export default function Navbar() {
             <Input
               id="input-button-group"
               placeholder="Type to search..."
-              className="rounded-l-full pl-4 rounded-r-none"
+              className="rounded-l-full rounded-r-none pl-4"
             />
-            <Button variant="outline" className="rounded-r-xl rounded-l-none">
+            <Button variant="outline" className="rounded-l-none rounded-r-xl">
               <Search />
             </Button>
           </div>

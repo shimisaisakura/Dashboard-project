@@ -41,9 +41,9 @@ export default function AppSalesAreaChart() {
   return (
     <Card className="border-0 shadow-xl ring-0">
       <CardHeader className="flex justify-between">
-        <CardTitle className="text-2xl mb-4 px-2">Sales Details</CardTitle>
+        <CardTitle className="mb-4 px-2 text-2xl">Sales Details</CardTitle>
         <Select value={selectedMonth} onValueChange={setSelectedMonth}>
-          <SelectTrigger className="w-[130px] h-9 text-xs text-muted-foreground bg-background border-border">
+          <SelectTrigger className="text-muted-foreground bg-background border-border h-9 w-[130px] text-xs">
             <SelectValue placeholder="Select month" />
           </SelectTrigger>
           <SelectContent>
@@ -55,7 +55,7 @@ export default function AppSalesAreaChart() {
       </CardHeader>
       <ChartContainer
         config={chartConfig}
-        className="min-h-[200px] max-h-[400px] w-full"
+        className="max-h-[400px] min-h-[200px] w-full"
       >
         <AreaChart
           accessibilityLayer
@@ -99,7 +99,7 @@ export default function AppSalesAreaChart() {
               if (!active || !payload?.length) return null;
 
               return (
-                <div className="bg-blue-500 text-white text-xs font-semibold px-3 py-1.5 rounded-md shadow-md">
+                <div className="rounded-md bg-blue-500 px-3 py-1.5 text-xs font-semibold text-white shadow-md">
                   {Number(payload[0].value).toLocaleString("en-US")}
                 </div>
               );

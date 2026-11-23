@@ -2,17 +2,20 @@ import { TotalCards } from "@/app/(dashboard)/dashboard/_data/dashboardData";
 import { cn } from "cn";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import React from "react";
+import { Card } from "../ui/card";
 
 export default function Total({ card }: { card: TotalCards }) {
   return (
-    <div className="bg-white dark:bg-black rounded-lg px-3 py-2 flex-1 font-nunito font-normal shadow-xl">
-      <div className="flex justify-between items-center pb-2">
+    <Card className="bg-card font-nunito flex-1 rounded-lg px-3 py-2 font-normal shadow-xl ring-0">
+      <div className="flex items-center justify-between pb-2">
         <div>
           <div>{card.title}</div>
-          <div className="text-2xl font-nunito font-bold">{card.value}</div>
+          <div className="font-nunito text-2xl font-bold">{card.value}</div>
         </div>
-        <div>
-          <card.icon />
+        <div
+          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${card.iconBg}`}
+        >
+          <card.icon className={`h-6 w-6 ${card.iconColor}`} />
         </div>
       </div>
       <div>
@@ -24,6 +27,6 @@ export default function Total({ card }: { card: TotalCards }) {
         </span>
         {card.change}
       </div>
-    </div>
+    </Card>
   );
 }
