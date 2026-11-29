@@ -8,7 +8,7 @@ import { DarkModeToggle } from "./DarkModeToggle";
 
 export default function Navbar() {
   return (
-    <nav className="bg-background flex w-full items-center justify-between pr-4 pl-7">
+    <nav className="bg-background flex w-full items-center justify-between pr-4 pl-10">
       <div>
         <Field>
           <FieldLabel htmlFor="input-button-group" className="sr-only">

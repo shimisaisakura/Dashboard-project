@@ -19,7 +19,7 @@ import {
 import Link from "next/link";
 const items = [
   { title: "Dashboard", href: "/dashboard", icon: LayoutDashboardIcon },
-  { title: "Products", href: "", icon: Box },
+  { title: "Products", href: "/products", icon: Box },
   { title: "Favorites", href: "", icon: Heart },
   { title: "Inbox", href: "", icon: MessageCircleMore },
   { title: "Order Lists", href: "", icon: Layers },
@@ -37,11 +37,13 @@ export default function GroupOneSidebar() {
             return (
               <SidebarMenuItem key={project.title}>
                 {isActive && (
-                  <span className="absolute top-1/2 -left-5 h-9 w-1 -translate-y-1/2 rounded-r-md bg-blue-600 group-data-[collapsible=icon]:-left-2" />
+                  <span
+                    className={`${isActive ? "opacity-100" : "pointer-events-none opacity-0"} absolute top-1/2 -left-5 h-9 w-1 -translate-y-1/2 rounded-r-md bg-blue-600 transition-opacity duration-200 group-data-[collapsible=icon]:-left-2`}
+                  />
                 )}
                 <SidebarMenuButton
                   asChild
-                  className={`flex h-10 w-full items-center rounded-lg transition-colors group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:p-0 ${
+                  className={`flex h-10 w-full items-center rounded-lg duration-200 group-data-[collapsible=icon]:h-10 group-data-[collapsible=icon]:w-full group-data-[collapsible=icon]:p-0 ${
                     isActive
                       ? "!bg-blue-600 !text-white hover:!bg-blue-600/90"
                       : "text-foreground/80 hover:bg-muted hover:text-foreground"

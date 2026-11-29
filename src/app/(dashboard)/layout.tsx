@@ -18,7 +18,7 @@ async function DynamicSidebarWrapper({
       <SidebarProvider defaultOpen={defaultOpen}>
         <AppSidebar />
         <main className="w-full">
-          <SidebarTrigger className="fixed top-0 z-50" />
+          <SidebarTrigger className="fixed top-1 z-50" />
 
           <div className="bg-background sticky top-0 z-10 border-b px-6 py-4">
             <Navbar />
@@ -38,7 +38,7 @@ export default function layout({
     <Suspense
       fallback={
         <div className="bg-background text-foreground flex min-h-screen items-center justify-center">
-          Memuat layout dashboard...
+          Loading dashboard layout......
         </div>
       }
     >
